@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.xuyu.check_out.mapper.PurchaseRequestMapper">
+
+    <select id="selectPageByCondition"
+            resultType="org.xuyu.check_out.entity.PurchaseRequest">
+        SELECT *
+        FROM purchase_request
+        <where>
+            <if test="applicantName != null and applicantName != ''">
+                AND applicant_name LIKE CONCAT('%', #{applicantName}, '%')
+            </if>
+            <if test="purchaseType != null and purchaseType != ''">
+                AND purchase_type = #{purchaseType}
+            </if>
+        </where>
+        ORDER BY apply_time DESC
+    </select>
+</mapper>

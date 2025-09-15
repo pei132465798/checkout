@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: Check_Out
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/Check_Out?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: XYxyxy00@
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    # MinIO??
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: purchase-bucket
+# MyBatis-Plus??
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: org.xuyu.check_out.entity
+  configuration:
+    map-underscore-to-camel-case: true # ??????
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # ????
